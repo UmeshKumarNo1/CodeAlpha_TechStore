@@ -37,7 +37,7 @@ function displayProduct(product) {
       <h1>${product.name}</h1>
       ${rating}
       <p class="text-muted">${product.category || 'Electronics'}</p>
-      <h2 class="text-primary mb-3">$${product.price.toFixed(2)}</h2>
+      <h2 class="text-primary mb-3">₹${product.price.toLocaleString('en-IN')}</h2>
       <p class="lead">${product.description}</p>
 
       <div class="mb-4">
@@ -64,7 +64,7 @@ function displayProduct(product) {
           <ul class="list-unstyled">
             <li><strong>Stock:</strong> ${product.stock || 'In Stock'}</li>
             <li><strong>Category:</strong> ${product.category || 'Electronics'}</li>
-            <li><strong>Shipping:</strong> Free shipping on orders over $50</li>
+            <li><strong>Shipping:</strong> Free shipping on orders over ₹2500</li>
             <li><strong>Returns:</strong> 30-day return policy</li>
           </ul>
         </div>

@@ -18,13 +18,19 @@ if (document.getElementById('loginForm')) {
       const data = await res.json();
       if (res.ok) {
         localStorage.setItem('user', JSON.stringify(data.user));
-        showAlert('Login successful! Redirecting...', 'success');
+        showAlert('✅ Login successful! Redirecting...', 'success');
         setTimeout(() => window.location.href = 'index.html', 1500);
       } else {
-        showAlert('Login failed: ' + (data.error || 'Unknown error'), 'danger');
+        let errorMsg = '❌ Login failed';
+        if (data.error === 'invalid_credentials') {
+          errorMsg = '❌ Invalid username or password. Please try again.';
+        } else if (data.error) {
+          errorMsg = '❌ ' + data.error;
+        }
+        showAlert(errorMsg, 'danger');
       }
     } catch (error) {
-      showAlert('Error: ' + error.message, 'danger');
+      showAlert('❌ Network error: ' + error.message + '. Please check if the server is running.', 'danger');
     }
   });
 }
@@ -63,26 +69,28 @@ if (document.getElementById('regForm')) {
       const data = await res.json();
       if (res.ok) {
         localStorage.setItem('user', JSON.stringify(data.user));
-        showAlert('Registration successful! Redirecting...', 'success');
+        showAlert('✅ Registration successful! Redirecting...', 'success');
         setTimeout(() => window.location.href = 'index.html', 1500);
       } else {
         // Provide user-friendly error messages
-        let errorMsg = 'Registration failed';
+        let errorMsg = 'Registration failed. Please try again.';
         if (data.error === 'username_already_taken') {
-          errorMsg = 'This username is already taken. Please choose another.';
+          errorMsg = '❌ This username is already taken. Please choose another.';
         } else if (data.error === 'email_already_registered') {
-          errorMsg = 'This email is already registered. Please login or use another email.';
+          errorMsg = '❌ This email is already registered. Please login or use another email.';
         } else if (data.error === 'invalid_email_format') {
-          errorMsg = 'Please enter a valid email address.';
+          errorMsg = '❌ Please enter a valid email address (e.g., user@example.com).';
         } else if (data.error === 'password_must_be_at_least_6_characters') {
-          errorMsg = 'Password must be at least 6 characters long.';
+          errorMsg = '❌ Password must be at least 6 characters long.';
         } else if (data.error === 'database_error') {
-          errorMsg = 'A database error occurred. Please try again later.';
+          errorMsg = '❌ A database error occurred. Please try again later.';
+        } else if (data.error) {
+          errorMsg = '❌ ' + data.error;
         }
         showAlert(errorMsg, 'danger');
       }
     } catch (error) {
-      showAlert('Error: ' + error.message, 'danger');
+      showAlert('❌ Network error: ' + error.message + '. Please check if the server is running.', 'danger');
     }
   });
 }

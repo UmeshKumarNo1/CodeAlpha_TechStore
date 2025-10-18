@@ -48,7 +48,7 @@ function displayProducts() {
           <h5 class="product-name">${p.name}</h5>
           <p class="product-description">${p.description}</p>
           ${rating}
-          <p class="product-price">$${p.price.toFixed(2)}</p>
+          <p class="product-price">₹${p.price.toLocaleString('en-IN')}</p>
           <div class="product-actions">
             <a href="product.html?id=${p.id}" class="btn btn-outline-primary btn-sm">
               <i class="fas fa-eye"></i> View

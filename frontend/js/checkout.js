@@ -1,6 +1,6 @@
 const API_URL = 'http://localhost:3000/api';
-const TAX_RATE = 0.08;
-const SHIPPING_COST = 5.00;
+const TAX_RATE = 0.18; // 18% GST for India
+const SHIPPING_COST = 99; // ₹99 shipping
 
 let cart = [];
 let products = {};
@@ -50,7 +50,7 @@ function displayOrderItems() {
           <br>
           <small class="text-muted">Qty: ${item.qty}</small>
         </div>
-        <strong>$${lineTotal.toFixed(2)}</strong>
+        <strong>₹${lineTotal.toLocaleString('en-IN')}</strong>
       </div>
     `;
     container.appendChild(div);
@@ -60,7 +60,7 @@ function displayOrderItems() {
 // Calculate totals
 function calculateTotals() {
   let subtotal = 0;
-  
+
   cart.forEach(item => {
     const product = products[item.productId];
     if (product) {
@@ -68,14 +68,14 @@ function calculateTotals() {
     }
   });
 
-  const shipping = subtotal > 50 ? 0 : SHIPPING_COST;
+  const shipping = subtotal > 2500 ? 0 : SHIPPING_COST; // Free shipping over ₹2500
   const tax = subtotal * TAX_RATE;
   const total = subtotal + shipping + tax;
 
-  document.getElementById('subtotal').textContent = subtotal.toFixed(2);
-  document.getElementById('shipping').textContent = shipping.toFixed(2);
-  document.getElementById('tax').textContent = tax.toFixed(2);
-  document.getElementById('total').textContent = total.toFixed(2);
+  document.getElementById('subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+  document.getElementById('shipping').textContent = '₹' + shipping.toLocaleString('en-IN');
+  document.getElementById('tax').textContent = '₹' + tax.toLocaleString('en-IN');
+  document.getElementById('total').textContent = '₹' + total.toLocaleString('en-IN');
 }
 
 // Load user profile

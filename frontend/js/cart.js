@@ -1,6 +1,6 @@
 const API_URL = 'http://localhost:3000/api';
-const TAX_RATE = 0.08;
-const SHIPPING_COST = 5.00;
+const TAX_RATE = 0.18; // 18% GST for India
+const SHIPPING_COST = 99; // ₹99 shipping
 
 let cart = [];
 let products = {};
@@ -52,11 +52,11 @@ function displayCart() {
           <div>
             <strong>${product.name}</strong>
             <br>
-            <small class="text-muted">$${product.price.toFixed(2)} each</small>
+            <small class="text-muted">₹${product.price.toLocaleString('en-IN')} each</small>
           </div>
         </div>
       </td>
-      <td>$${product.price.toFixed(2)}</td>
+      <td>₹${product.price.toLocaleString('en-IN')}</td>
       <td>
         <div class="input-group" style="max-width: 100px;">
           <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${index}, -1)">-</button>
@@ -64,7 +64,7 @@ function displayCart() {
           <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${index}, 1)">+</button>
         </div>
       </td>
-      <td>$${lineTotal.toFixed(2)}</td>
+      <td>₹${lineTotal.toLocaleString('en-IN')}</td>
       <td>
         <button class="btn btn-sm btn-danger" onclick="removeFromCart(${index})">
           <i class="fas fa-trash"></i>
@@ -104,7 +104,7 @@ function removeFromCart(index) {
 // Calculate totals
 function calculateTotals() {
   let subtotal = 0;
-  
+
   cart.forEach(item => {
     const product = products[item.productId];
     if (product) {
@@ -112,14 +112,14 @@ function calculateTotals() {
     }
   });
 
-  const shipping = subtotal > 50 ? 0 : SHIPPING_COST;
+  const shipping = subtotal > 2500 ? 0 : SHIPPING_COST; // Free shipping over ₹2500
   const tax = subtotal * TAX_RATE;
   const total = subtotal + shipping + tax;
 
-  document.getElementById('subtotal').textContent = subtotal.toFixed(2);
-  document.getElementById('shipping').textContent = shipping.toFixed(2);
-  document.getElementById('tax').textContent = tax.toFixed(2);
-  document.getElementById('total').textContent = total.toFixed(2);
+  document.getElementById('subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+  document.getElementById('shipping').textContent = '₹' + shipping.toLocaleString('en-IN');
+  document.getElementById('tax').textContent = '₹' + tax.toLocaleString('en-IN');
+  document.getElementById('total').textContent = '₹' + total.toLocaleString('en-IN');
 }
 
 // Checkout
